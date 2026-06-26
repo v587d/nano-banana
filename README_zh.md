@@ -24,7 +24,9 @@ NanoBanana 使用你现有 Google 账号的免费 Gemini 配额（免费版约 2
 
 ## 🎬 演示
 
-<video src="https://github.com/v587d/nano-banana/releases/download/v0.1.0/presentation.mp4" controls muted autoplay loop playsinline width="100%"></video>
+[![观看演示](https://img.shields.io/badge/▶_观看演示-NanoBanana_实战-blue?style=for-the-badge&logo=github)](https://github.com/v587d/nano-banana/releases/download/v0.1.0/presentation.mp4)
+
+> 点击上方按钮观看演示视频（35 MB MP4）
 
 ---
 
