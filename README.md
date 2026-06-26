@@ -24,7 +24,7 @@ NanoBanana uses your existing Google account's free Gemini quota (typically ~20 
 
 ## 🎬 Demo
 
-<video src="assets/presentation.mp4" controls width="100%"></video>
+<video src="https://github.com/v587d/nano-banana/releases/download/v0.1.0/presentation.mp4" controls muted autoplay loop playsinline width="100%"></video>
 
 ---
 
