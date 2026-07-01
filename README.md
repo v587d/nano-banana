@@ -3,9 +3,9 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-OpenCode-brightgreen.svg)](https://github.com/opencode-ai/opencode)
 
-Generate images using **Google Gemini** via browser automation — no API key required. NanoBanana drives Chrome through an MCP server to automate the full pipeline: open Gemini → input your prompt → wait for generation → download the image locally.
+Generate images using **Google Gemini** via browser automation — no API key required. NanoBanana drives Chrome through an MCP server to automate the full pipeline: open Gemini → input your prompt → wait for generation → extract the blob URL.
 
-> **TL;DR**: Type `/nano-banana your prompt` in OpenCode, get a `.png` back. That's it.
+> **TL;DR**: Type `/nano-banana your prompt` in OpenCode, get a blob URL back. That's it.
 
 ---
 
@@ -24,9 +24,9 @@ NanoBanana uses your existing Google account's free Gemini quota (typically ~20 
 
 ## 🎬 Demo
 
-[![Watch Demo](https://img.shields.io/badge/▶_Watch_Demo-NanoBanana_in_Action-blue?style=for-the-badge&logo=github)](https://github.com/v587d/nano-banana/releases/download/v0.1.0/presentation.mp4)
+[![NanoBanana Demo](http://mmbiz.qpic.cn/sz_mmbiz_jpg/ia7XX5XENN4yfkbJK6aywiacULpVZWRXLgXq6KDY7iaD9SDibPicu9pvpQHfBftqNGhL6lQEDSPaqJVcb8siahJM7sIpchN8VkC9XUZqbZojYjVBE/0?wx_fmt=jpeg)](http://mpvideo.qpic.cn/0bc3cqc7oaafoianodz36vvfkfgd64kal5ya.f10002.mp4?dis_k=8848d4555795623c13b021d9129e7c93&dis_t=1782876230&play_scene=10600&auth_info=RcTbzuoDFHhMhrKi5gpcRBZVJWwYU0ghdipQOEhVOVl9I2ZOQAY8eA==&auth_key=67ce6a75ad17eaf186f31e974a93f3a7)
 
-> Click the badge above to watch the demo video (35 MB MP4)
+> Click the preview above to watch the full demo video
 
 ---
 
@@ -35,10 +35,10 @@ NanoBanana uses your existing Google account's free Gemini quota (typically ~20 
 - **Zero API Key** — uses your existing Google login
 - **One-command generation** — `/nano-banana a cyberpunk city at night`
 - **Full browser automation** — no manual clicking, no copy-paste
-- **Local file output** — image saved directly to your `Downloads` folder
+- **Blob URL output** — returns the image URL directly, no OS-level file handling
 - **Prompt engineering built-in** — the skill auto-enriches your natural language into high-quality Gemini prompts
 - **Multi-language** — supports both English and Chinese prompts
-- **Robust error handling** — login detection, timeout recovery, download fallback
+- **Robust error handling** — login detection, timeout recovery, incognito/background tab fallback
 
 ---
 
@@ -134,12 +134,6 @@ in rain puddles, steam rising from street vents, a solitary figure in a transluc
 raincoat, cinematic low-angle shot, volumetric lighting, blade runner aesthetic, 16:9
 ```
 
-### With Save Location
-
-```
-/nano-banana a watercolor painting of a mountain path, save to D:/artwork/mountain.png
-```
-
 ### Chinese Prompts
 
 ```
@@ -152,8 +146,8 @@ raincoat, cinematic low-angle shot, volumetric lighting, blade runner aesthetic,
 2. Constructs an optimized prompt (adds style, composition, camera directives)
 3. Inputs the prompt into Gemini via browser automation
 4. Waits for the image to generate (typically 15-60 seconds)
-5. Clicks the download button in Gemini
-6. Returns the local file path of the downloaded image
+5. Extracts the blob URL from Gemini's `<generated-image>` element
+6. Returns the blob URL (e.g. `blob:https://gemini.google.com/<uuid>`)
 
 ---
 
@@ -180,8 +174,8 @@ See the full [Prompt Engineering Guide](SKILL.md#nanobanana-prompt-工程指南)
 | "Sign in" required | Login session expired | Manually sign in at `gemini.google.com`, then retry |
 | Image never appears (>180s) | Generation timeout | Check Gemini page for error messages; retry with simpler prompt |
 | "Image Generation Limit Reached" | Daily quota exhausted | Wait for reset or switch Google account |
-| Download button not found | Google UI changed | File an issue — we'll update the selectors |
-| Empty editor / prompt not submitting | TrustedHTML restriction | Already handled in v2.0+ via `textContent` + `createElement` workaround |
+| Empty editor / prompt not submitting | TrustedHTML restriction | Already handled via `textContent` + `createElement` workaround |
+| Blob URL exists but image won't show | Gemini tab in background (especially incognito) | Switch to Gemini tab to trigger rendering, or just open the blob URL directly |
 | Chrome not responding | MCP server connection lost | Restart Chrome and the MCP server |
 
 ---

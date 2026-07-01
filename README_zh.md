@@ -3,9 +3,9 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-OpenCode-brightgreen.svg)](https://github.com/opencode-ai/opencode)
 
-通过浏览器自动化使用 **Google Gemini** 生成图片 —— **无需 API Key**。NanoBanana 通过 MCP Server 驱动 Chrome，自动完成全流程：打开 Gemini → 输入提示词 → 等待生成 → 下载图片到本地。
+通过浏览器自动化使用 **Google Gemini** 生成图片 —— **无需 API Key**。NanoBanana 通过 MCP Server 驱动 Chrome，自动完成全流程：打开 Gemini → 输入提示词 → 等待生成 → 提取 blob URL。
 
-> **一句话**：在 OpenCode 输入 `/nano-banana 你的提示词`，拿到一张 `.png`。完事。
+> **一句话**：在 OpenCode 输入 `/nano-banana 你的提示词`，拿到 blob URL。完事。
 
 ---
 
@@ -24,9 +24,9 @@ NanoBanana 使用你现有 Google 账号的免费 Gemini 配额（免费版约 2
 
 ## 🎬 演示
 
-[![观看演示](https://img.shields.io/badge/▶_观看演示-NanoBanana_实战-blue?style=for-the-badge&logo=github)](https://github.com/v587d/nano-banana/releases/download/v0.1.0/presentation.mp4)
+[![NanoBanana 演示](http://mmbiz.qpic.cn/sz_mmbiz_jpg/ia7XX5XENN4yfkbJK6aywiacULpVZWRXLgXq6KDY7iaD9SDibPicu9pvpQHfBftqNGhL6lQEDSPaqJVcb8siahJM7sIpchN8VkC9XUZqbZojYjVBE/0?wx_fmt=jpeg)](http://mpvideo.qpic.cn/0bc3cqc7oaafoianodz36vvfkfgd64kal5ya.f10002.mp4?dis_k=8848d4555795623c13b021d9129e7c93&dis_t=1782876230&play_scene=10600&auth_info=RcTbzuoDFHhMhrKi5gpcRBZVJWwYU0ghdipQOEhVOVl9I2ZOQAY8eA==&auth_key=67ce6a75ad17eaf186f31e974a93f3a7)
 
-> 点击上方按钮观看演示视频（35 MB MP4）
+> 点击上方预览图观看完整演示视频
 
 ---
 
@@ -35,10 +35,10 @@ NanoBanana 使用你现有 Google 账号的免费 Gemini 配额（免费版约 2
 - **零 API Key** — 使用你的 Google 登录态即可
 - **一句话生成** — `/nano-banana 一张赛博朋克城市的夜景`
 - **全自动浏览器操作** — 无需手动点击、复制粘贴
-- **本地文件输出** — 图片直接保存到 `Downloads` 目录
+- **Blob URL 输出** — 直接返回图片 URL，无需 OS 层文件处理
 - **内置 Prompt 工程** — Skill 自动将你的自然语言润色为高质量 Gemini prompt
 - **双语支持** — 中英文 prompt 均可
-- **健壮的错误处理** — 登录检测、超时恢复、下载回退
+- **健壮的错误处理** — 登录检测、超时恢复、无痕/后台标签页回退
 
 ---
 
@@ -135,12 +135,6 @@ in rain puddles, steam rising from street vents, a solitary figure in a transluc
 raincoat, cinematic low-angle shot, volumetric lighting, blade runner aesthetic, 16:9
 ```
 
-### 指定保存路径
-
-```
-/nano-banana a watercolor painting of a mountain path, save to D:/artwork/mountain.png
-```
-
 ### 中文 Prompt
 
 ```
@@ -154,8 +148,8 @@ raincoat, cinematic low-angle shot, volumetric lighting, blade runner aesthetic,
 2. 构造优化后的 prompt（添加风格、构图、相机参数等指令）
 3. 通过浏览器自动化将 prompt 输入 Gemini
 4. 等待图片生成（通常 15-60 秒）
-5. 点击 Gemini 中的下载按钮
-6. 返回下载图片的本地文件路径
+5. 从 Gemini 的 `<generated-image>` 元素中提取 blob URL
+6. 返回 blob URL（如 `blob:https://gemini.google.com/<uuid>`）
 
 ---
 
@@ -182,8 +176,8 @@ NanoBanana 内置了完整的 Prompt 工程指南（详见 `SKILL.md`）。核�
 | 提示"Sign in" | 登录态过期 | 在 `gemini.google.com` 手动登录，然后重试 |
 | 图片始终不出现（>180秒） | 生成超时 | 检查 Gemini 页面错误信息；用更简单的 prompt 重试 |
 | "Image Generation Limit Reached" | 当日额度用尽 | 等待次日重置，或更换 Google 账号 |
-| 找不到下载按钮 | Google UI 变更 | 提交 Issue —— 我们会更新选择器 |
-| 输入框无法填充 / prompt 未提交 | TrustedHTML 限制 | v2.0+ 已通过 `textContent` + `createElement` 方式修复 |
+| 输入框无法填充 / prompt 未提交 | TrustedHTML 限制 | 已通过 `textContent` + `createElement` 方式修复 |
+| blob URL 存在但图片不显示 | Gemini 标签页在后台（尤其无痕窗口） | 切换到 Gemini 标签页触发渲染，或直接打开 blob URL |
 | Chrome 无响应 | MCP 服务器连接断开 | 重启 Chrome 和 MCP 服务器 |
 
 ---
